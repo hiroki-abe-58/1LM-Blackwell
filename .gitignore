@@ -1,0 +1,27 @@
+__pycache__/
+*.pyc
+.venv/
+.ruff_cache/
+Thumbs.db
+desktop.ini
+
+# 生成物（学習で再現できるものはコミットしない）
+data/corpus.txt
+data/corpus.meta.json
+data/cache/
+data/raw/*
+!data/raw/.gitkeep
+
+# 学習済みモデルは配布したいので final だけ追跡する（約44MB）
+checkpoints/*
+!checkpoints/final
+
+# ログは絶対パスを含むので、記事や README の出典になるものだけ残す
+runs/*
+!runs/loss.csv
+!runs/bench.json
+!runs/equivalence.json
+
+# 記事の原稿はローカル管理（docs/images だけ公開する）
+docs/*.md
+tools/to_note.py

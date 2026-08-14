@@ -1,0 +1,28 @@
+# Windows ネイティブ + NVIDIA Blackwell (RTX 50 / sm_120) 用。
+#
+# torch は PyPI ではなく NVIDIA のインデックスから入れる。
+# CPU 版が入ると「no kernel image is available for execution on the device」で
+# 学習が始まらない。sm_120 は cu130 以降の wheel でないと通らない。
+#
+#   uv venv C:\LLM\.venv-blackwell --python 3.13
+#   uv pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu130
+#
+# 版はすべて 2026-08 に実機で通した組み合わせに固定している。
+# 上げると動かなくなるという意味ではないが、記事の数値はこの組み合わせの実測。
+--extra-index-url https://download.pytorch.org/whl/cu130
+
+torch==2.13.0+cu130
+triton-windows==3.7.1.post27   # torch.compile 用。素の triton は Windows で動かない
+numpy==2.5.2
+safetensors==0.8.0
+
+# コーパス作成
+datasets==5.0.1
+huggingface-hub==1.27.0
+
+# Web GUI
+fastapi==0.141.1
+uvicorn==0.52.3
+
+# 診断 (check_env.py)
+nvidia-ml-py==13.610.43
