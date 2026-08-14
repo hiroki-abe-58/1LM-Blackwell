@@ -1,0 +1,179 @@
+{
+  "device": "NVIDIA GeForce RTX 5090 / sm_120 / Blackwell (RTX 50) / VRAM 31.8 GB / driver 595.95 / torch 2.13.0+cu130 (cuda 13.0)",
+  "config": {
+    "vocab_size": 2077,
+    "block_size": 256,
+    "n_layer": 6,
+    "n_head": 6,
+    "n_embd": 384,
+    "dropout": 0.1
+  },
+  "results": {
+    "compile_precision": [
+      {
+        "batch": 64,
+        "compile": false,
+        "precision": "fp32",
+        "backend": "自動選択",
+        "first_step_sec": 0.33978920000117796,
+        "tok_per_sec": 681213.6238145756,
+        "tflops": 45.80476046762014,
+        "peak_vram_gb": 2.9523329734802246,
+        "temp_c": 47.0,
+        "power_w": 442.43
+      },
+      {
+        "batch": 64,
+        "compile": false,
+        "precision": "bf16",
+        "backend": "自動選択",
+        "first_step_sec": 0.09970310000062454,
+        "tok_per_sec": 1159213.363642153,
+        "tflops": 77.94543238164309,
+        "peak_vram_gb": 1.9830117225646973,
+        "temp_c": 47.0,
+        "power_w": 417.41
+      },
+      {
+        "batch": 64,
+        "compile": true,
+        "precision": "fp32",
+        "backend": "自動選択",
+        "first_step_sec": 1.1386816000012914,
+        "tok_per_sec": 726297.0718592517,
+        "tflops": 48.836168628803485,
+        "peak_vram_gb": 2.8124828338623047,
+        "temp_c": 49.0,
+        "power_w": 364.18
+      },
+      {
+        "batch": 64,
+        "compile": true,
+        "precision": "bf16",
+        "backend": "自動選択",
+        "first_step_sec": 0.4183713999991596,
+        "tok_per_sec": 1365227.5282025705,
+        "tflops": 91.79781162177903,
+        "peak_vram_gb": 1.6696991920471191,
+        "temp_c": 45.0,
+        "power_w": 315.81
+      }
+    ],
+    "sdpa": [
+      {
+        "backend": "flash",
+        "error": "RuntimeError: No available kernel. Aborting execution."
+      },
+      {
+        "batch": 64,
+        "compile": false,
+        "precision": "bf16",
+        "backend": "cudnn",
+        "first_step_sec": 0.09485719999975117,
+        "tok_per_sec": 1112497.2436259643,
+        "tflops": 74.80424346158625,
+        "peak_vram_gb": 1.9866995811462402,
+        "temp_c": 49.0,
+        "power_w": 412.31
+      },
+      {
+        "batch": 64,
+        "compile": false,
+        "precision": "bf16",
+        "backend": "mem_efficient",
+        "first_step_sec": 0.028434800000468385,
+        "tok_per_sec": 1122918.0242073678,
+        "tflops": 75.50493608094986,
+        "peak_vram_gb": 1.9830117225646973,
+        "temp_c": 50.0,
+        "power_w": 444.0
+      },
+      {
+        "batch": 64,
+        "compile": false,
+        "precision": "bf16",
+        "backend": "math",
+        "first_step_sec": 0.0530839000002743,
+        "tok_per_sec": 666481.3069769734,
+        "tflops": 44.814160426328044,
+        "peak_vram_gb": 2.7492265701293945,
+        "temp_c": 49.0,
+        "power_w": 443.58
+      }
+    ],
+    "batch": [
+      {
+        "batch": 16,
+        "compile": true,
+        "precision": "bf16",
+        "backend": "自動選択",
+        "first_step_sec": 0.4067620999994688,
+        "tok_per_sec": 602537.0251000967,
+        "tflops": 40.5145510053609,
+        "peak_vram_gb": 0.5863947868347168,
+        "temp_c": 41.0,
+        "power_w": 295.74
+      },
+      {
+        "batch": 32,
+        "compile": true,
+        "precision": "bf16",
+        "backend": "自動選択",
+        "first_step_sec": 0.5196003000000928,
+        "tok_per_sec": 1105877.810756088,
+        "tflops": 74.35915321905946,
+        "peak_vram_gb": 0.9522919654846191,
+        "temp_c": 43.0,
+        "power_w": 182.64
+      },
+      {
+        "batch": 64,
+        "compile": true,
+        "precision": "bf16",
+        "backend": "自動選択",
+        "first_step_sec": 0.0228982000007818,
+        "tok_per_sec": 1376948.7566901676,
+        "tflops": 92.58594627512643,
+        "peak_vram_gb": 1.6661782264709473,
+        "temp_c": 48.0,
+        "power_w": 256.44
+      },
+      {
+        "batch": 128,
+        "compile": true,
+        "precision": "bf16",
+        "backend": "自動選択",
+        "first_step_sec": 0.4251369000012346,
+        "tok_per_sec": 1482480.6532246224,
+        "tflops": 99.6819042440618,
+        "peak_vram_gb": 3.105048179626465,
+        "temp_c": 53.0,
+        "power_w": 516.76
+      },
+      {
+        "batch": 192,
+        "compile": true,
+        "precision": "bf16",
+        "backend": "自動選択",
+        "first_step_sec": 0.44892049999907613,
+        "tok_per_sec": 1507143.3849831335,
+        "tflops": 101.34022474908926,
+        "peak_vram_gb": 4.55245304107666,
+        "temp_c": 53.0,
+        "power_w": 575.55
+      },
+      {
+        "batch": 256,
+        "compile": true,
+        "precision": "bf16",
+        "backend": "自動選択",
+        "first_step_sec": 0.4668543999996473,
+        "tok_per_sec": 1511891.2696052953,
+        "tflops": 101.6594722072188,
+        "peak_vram_gb": 5.998844623565674,
+        "temp_c": 55.0,
+        "power_w": 574.72
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "stage1_logits": true,
+  "stage2_step0_loss": true,
+  "vocab_size": 2077,
+  "ln_vocab_size": 7.638679823876112,
+  "step0_loss_note": "初期 logits の分散が 1 になるため、期待値は ln(V) + 0.5 である。ln(V) との差 +0.5 は移植のバグではない。",
+  "n_params": 11534208,
+  "n_params_non_embedding": 10638336
+}
